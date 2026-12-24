@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a broken policy rule, manifest issue, registry mismatch, or validator bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Affected package or file
+      description: Policy directory under `policies/` (e.g. `policies/aws-waste`), `registry.json`, or `scripts/validate.py`
+      placeholder: policies/aws-waste/rules.yaml
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior, schema error, or false positive/negative.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Describe what should have happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the command (e.g. `python3 scripts/validate.py` or `cs policy validate <file>`) and sanitized output.
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: cli_version
+    attributes:
+      label: CloudSlash version (if applicable)
+      placeholder: e.g. v2.2.0
+    validations:
+      required: false

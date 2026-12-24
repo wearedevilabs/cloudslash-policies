@@ -1,0 +1,49 @@
+name: Policy request
+description: Propose a new community policy pack or CEL rule
+title: "[Policy]: "
+labels: ["policy-request"]
+body:
+  - type: input
+    id: pack_name
+    attributes:
+      label: Proposed package name
+      description: Lowercase kebab-case name for `policies/<name>/` (or name of an existing pack to extend)
+      placeholder: gcp-cost-guardrails
+    validations:
+      required: true
+
+  - type: input
+    id: providers
+    attributes:
+      label: Target cloud provider(s)
+      placeholder: aws, gcp, azure, kubernetes, cloud-agnostic
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Governance or waste-detection goal
+      description: What resources or risky conditions should this policy detect, warn on, audit, or block?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: enforcement
+    attributes:
+      label: Suggested default enforcement
+      options:
+        - audit
+        - warn
+        - block
+    validations:
+      required: true
+
+  - type: textarea
+    id: rule_sketch
+    attributes:
+      label: Example CEL rule or properties (optional)
+      description: Share relevant resource properties, tags, or a draft CEL expression.
+      render: yaml
+    validations:
+      required: false
