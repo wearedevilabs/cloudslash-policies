@@ -197,13 +197,11 @@ If you have the `cs` CLI installed, also compile and type-check every `rules.yam
 
 | Package | Version | Listed in `registry.json` | Files Present |
 | :--- | :--- | :---: | :--- |
-| `aws-modernization` | `1.0.0` | Yes | `manifest.yaml` (missing `rules.yaml`) |
-| `aws-waste` | `1.0.0` | No | `manifest.yaml`, `rules.yaml` (contains manifest keys instead of `rules`) |
-| `cost-guardrails` | `1.0.0` | Yes | `manifest.yaml` (missing `rules.yaml`) |
-| `dev-cleanup` | `1.0.0` | Yes | `manifest.yaml` (missing `rules.yaml`) |
-| `soc2-compliance` | `1.0.0` | Yes | `manifest.yaml` (missing `rules.yaml`) |
-
-Run `python3 scripts/validate.py` to see the exact list of pending package discrepancies.
+| `aws-modernization` | `1.0.0` | Yes | `manifest.yaml`, `rules.yaml` |
+| `aws-waste` | `1.0.0` | Yes | `manifest.yaml`, `rules.yaml`, `tests.yaml` |
+| `cost-guardrails` | `1.0.0` | Yes | `manifest.yaml`, `rules.yaml` |
+| `dev-cleanup` | `1.0.0` | Yes | `manifest.yaml`, `rules.yaml` |
+| `soc2-compliance` | `1.0.0` | Yes | `manifest.yaml`, `rules.yaml` |
 
 ## Links & Community
 

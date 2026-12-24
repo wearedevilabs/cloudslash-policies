@@ -36,6 +36,15 @@
       "description": "Aggressive waste detection for development and staging environments",
       "tags": ["dev", "staging", "cleanup", "cost"],
       "path": "policies/dev-cleanup"
+    },
+    {
+      "name": "aws-waste",
+      "type": "policy",
+      "version": "1.0.0",
+      "author": "DrSkyle",
+      "description": "AWS waste-detection policies evaluated as CEL rules against the live graph by the core PolicyMesh engine",
+      "tags": ["aws", "waste", "cost", "finops"],
+      "path": "policies/aws-waste"
     }
   ]
 }
