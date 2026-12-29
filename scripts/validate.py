@@ -361,6 +361,28 @@ def main() -> int:
         rule_ids = validate_rules(pkg_dir, pkg_name, errors)
         validate_tests(pkg_dir, pkg_name, rule_ids, errors)
 
+    snap_path = root / "testdata" / "sample-snapshot.json"
+    if snap_path.is_file():
+        try:
+            snap_data = json.loads(snap_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"testdata/sample-snapshot.json: invalid JSON: {exc}")
+        else:
+            nodes = snap_data.get("nodes") if isinstance(snap_data, dict) else None
+            if not isinstance(nodes, list) or len(nodes) == 0:
+                errors.append("testdata/sample-snapshot.json: 'nodes' must be a non-empty list")
+            else:
+                for idx, node in enumerate(nodes):
+                    if not isinstance(node, dict):
+                        errors.append(f"testdata/sample-snapshot.json: nodes[{idx}] must be an object")
+                        continue
+                    crn_val = node.get("crn")
+                    if not isinstance(crn_val, str) or not crn_val.startswith("crn:devi:"):
+                        errors.append(f"testdata/sample-snapshot.json: nodes[{idx}].crn must start with 'crn:devi:'")
+                    cost_val = node.get("cost", 0)
+                    if isinstance(cost_val, bool) or not isinstance(cost_val, (int, float)) or cost_val < 0:
+                        errors.append(f"testdata/sample-snapshot.json: nodes[{idx}].cost must be a non-negative number")
+
     if errors:
         print(f"FAIL: {len(errors)} validation error(s) found:\n")
         for err in errors:

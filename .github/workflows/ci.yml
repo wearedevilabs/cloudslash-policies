@@ -37,3 +37,55 @@ jobs:
           elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
             git diff --check HEAD~1...HEAD
           fi
+
+  policy-test:
+    name: Evaluate policies with cs CLI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout cloudslash-policies
+        uses: actions/checkout@v4
+
+      - name: Checkout CloudSlash-Core
+        uses: actions/checkout@v4
+        with:
+          repository: wearedevilabs/CloudSlash-Core
+          path: _core
+          fetch-depth: 1
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: _core/cloudslash/go.mod
+
+      - name: Build cs CLI
+        working-directory: _core/cloudslash
+        run: go build -o "$RUNNER_TEMP/cs" ./cmd/cloudslash-cli
+
+      - name: Validate, lint, and test all policy packs
+        run: |
+          CS="$RUNNER_TEMP/cs"
+          HELP_OUT="$("$CS" policy test --help 2>&1 || true)"
+          HAS_SNAPSHOT=0
+          HAS_FIXTURES=0
+          grep -q -- '--snapshot' <<<"$HELP_OUT" && HAS_SNAPSHOT=1
+          grep -q -- '--fixtures' <<<"$HELP_OUT" && HAS_FIXTURES=1
+
+          for rules in policies/*/rules.yaml; do
+            dir="$(dirname "$rules")"
+            echo "=== $dir ==="
+            "$CS" policy validate "$rules"
+            "$CS" policy lint "$rules"
+            if [ "$HAS_SNAPSHOT" -eq 1 ]; then
+              "$CS" policy test "$rules" --snapshot testdata/sample-snapshot.json --json | python3 -m json.tool >/dev/null
+              echo "PASS snapshot test: $dir"
+            else
+              echo "::notice::cs policy test --snapshot not available on Core default branch yet; skipping snapshot run for $dir"
+            fi
+            if [ -f "$dir/tests.yaml" ]; then
+              if [ "$HAS_FIXTURES" -eq 1 ]; then
+                "$CS" policy test "$rules" --fixtures "$dir/tests.yaml"
+              else
+                echo "::notice::cs policy test --fixtures not available on Core default branch yet; skipping fixtures run for $dir"
+              fi
+            fi
+          done
