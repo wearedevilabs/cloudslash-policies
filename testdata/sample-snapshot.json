@@ -1,0 +1,68 @@
+{
+  "saved_at": "2026-12-01T00:00:00Z",
+  "nodes": [
+    {
+      "crn": "crn:devi:aws:us-east-1:ec2:volume:111122223333:vol-0001legacy",
+      "cost": 45.0,
+      "is_waste": true,
+      "waste_reason": "Unattached gp2 EBS volume in dev",
+      "traits": ["unattached"],
+      "properties": {
+        "State": "available",
+        "VolumeType": "gp2",
+        "tags": { "env": "dev" }
+      }
+    },
+    {
+      "crn": "crn:devi:aws:us-east-1:ec2:instance:111122223333:i-0002untagged",
+      "cost": 280.0,
+      "is_waste": true,
+      "waste_reason": "Stopped legacy t2.large instance without owner tag",
+      "properties": {
+        "State": "stopped",
+        "InstanceType": "t2.large",
+        "tags": { "env": "staging" }
+      }
+    },
+    {
+      "crn": "crn:devi:aws:us-east-1:s3:bucket:111122223333:example-public-bucket",
+      "cost": 12.0,
+      "is_waste": false,
+      "properties": {
+        "public": true,
+        "tags": { "owner": "platform", "env": "prod" }
+      }
+    },
+    {
+      "crn": "crn:devi:aws:us-east-1:rds:instance:111122223333:db-0004pii",
+      "cost": 1250.0,
+      "is_waste": false,
+      "properties": {
+        "data_classification": "PII",
+        "tags": { "env": "prod" }
+      }
+    },
+    {
+      "crn": "crn:devi:aws:us-east-1:ec2:nat-gateway:111122223333:nat-0005idle",
+      "cost": 95.0,
+      "is_waste": true,
+      "waste_reason": "NAT gateway with zero connections in 7 days",
+      "properties": {
+        "Service": "NATGateway",
+        "SumConnections7d": 0,
+        "tags": { "env": "dev" }
+      }
+    },
+    {
+      "crn": "crn:devi:aws:us-east-1:ec2:instance:111122223333:i-0006compliant",
+      "cost": 80.0,
+      "is_waste": false,
+      "properties": {
+        "State": "running",
+        "InstanceType": "t3.medium",
+        "tags": { "owner": "platform", "env": "prod" }
+      }
+    }
+  ],
+  "edges": []
+}
